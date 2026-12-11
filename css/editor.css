@@ -218,3 +218,54 @@
   margin-top: 8px;
 }
 
+
+
+/* Zen mode — remove application chrome and give the editor the full viewport. */
+body.zen,
+body.zen #app {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+body.zen #titlebar,
+body.zen #activitybar,
+body.zen #sidebar,
+body.zen #tabs,
+body.zen #statusbar,
+body.zen #terminal,
+body.zen #term-resize,
+body.zen .breadcrumb {
+  display: none !important;
+}
+
+body.zen #main {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+}
+
+body.zen #editor-pane {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+}
+
+body.zen #editor {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+}
+
+/* Keep the welcome view balanced when Zen Mode is entered before opening a file. */
+body.zen .welcome {
+  min-height: 100%;
+  justify-content: center;
+}
+
+/* Keep floating overlays and notifications usable above the editor. */
+body.zen .overlay,
+body.zen .ctx-menu,
+body.zen #toasts {
+  z-index: 2000;
+}
