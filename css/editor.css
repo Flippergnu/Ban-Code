@@ -86,6 +86,75 @@
   display: block;
 }
 
+/* HTML code/preview view fills the editor area rather than using iframe defaults. */
+.preview-wrap {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.preview-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 5px 12px;
+  border-bottom: 1px solid var(--border);
+  background: #171d24;
+  flex: 0 0 auto;
+}
+.preview-bar .ptitle {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.preview-bar .seg {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 3px;
+}
+.preview-bar .seg button {
+  padding: 5px 9px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+}
+.preview-bar .seg button.on {
+  border-color: var(--border);
+  background: #242d37;
+  color: var(--fg);
+}
+.preview-frame {
+  display: block;
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  border: 0;
+  background: #fff;
+}
+.preview-wrap > div[style*="flex:1"] {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+.preview-wrap #ed-host {
+  width: 100%;
+  min-height: 0;
+}
+
 /* Breadcrumb */
 .breadcrumb {
   height: 30px;
