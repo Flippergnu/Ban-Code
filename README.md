@@ -62,7 +62,7 @@ No build step. Just open `index.html` in a browser (internet needed on first loa
 
 ## 📦 Migrating legacy Ban Code projects
 
-Modern Ban Code projects are ordinary folders on your computer. The editor no longer
+Modern Ban Code projects are ordinary folders on your computer. Ban Code no longer
 creates or saves project-workspace JSON files.
 
 To migrate an older Ban Code `.json` project:
