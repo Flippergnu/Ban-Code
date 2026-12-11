@@ -3,7 +3,7 @@ A VS Code Remake in HTML
 
 Website at https://202011.my.canva.site/ban-code-editor
 
-# 🚫 Ban Code v3.0 — Extension-Powered Editor
+# 🚫 Ban Code v3.1 — Extension-Powered Editor
 
 A complete, self-contained code editor that runs from a **single `index.html`** file.
 App-like workspace with a file explorer, Monaco-powered editing, terminal, command palette,
@@ -40,7 +40,7 @@ No build step. Just open `index.html` in a browser (internet needed on first loa
 - New editor settings: font ligatures, line height, indent guides, sticky scroll,
   smooth caret, whitespace rendering, cursor blink styles.
 - Smarter status bar: Ln/Col + selection size + word/char count.
-- Smart drag-and-drop: dropping a project `.json` loads it as a project; extension `.json` installs.
+- Smart drag-and-drop: dropping an extension `.json` installs it; dropping a folder imports its files.
 
 ### 🖼️ Media viewers & HTML live preview
 - **Images** (`png jpg jpeg gif webp bmp ico cur avif`) open in a viewer — plus natural size info.
@@ -164,11 +164,86 @@ Uninstall: open the **Extensions** panel and click **Uninstall** on any card.
 
 ---
 
+## 🔌 Connecting the terminal to your system (Windows / macOS / Linux)
+
+Ban Code's built-in terminal is a safe, in-browser shell. To run real commands on your
+machine (or SSH into a server), connect a **local WebSocket bridge**:
+
+1. Run a bridge on your computer (any tiny WebSocket→shell relay), e.g. listening on
+   `ws://localhost:8765`.
+2. In Ban Code, open the terminal and run `connect ws://localhost:8765`, or set
+   **Settings → Terminal Bridge URL**.
+3. Optionally set **Terminal Working Directory** (Settings) so the bridge `cd`s into
+   your project folder on connect (e.g. `C:\Users\you\project` on Windows or
+   `/home/you/project` on macOS/Linux).
+4. Type commands normally, or `ssh user@host` to jump to a remote machine.
+   `disconnect` returns to the local terminal.
+
+The bridge URL and working directory persist in browser storage.
+
+---
+
+## 🗂️ Code layout
+
+The editor is split into **small feature modules** so each part can be modified
+safely on its own. There is still **no build step**: `index.html` loads plain
+`<script>`/`<link>` tags, and the numeric file names define the load order
+(they must stay in that order — later modules may depend on earlier ones).
+
+- `index.html` — markup + module includes (each `js/app/*.js` is `defer`red,
+  so they execute in listed order after the DOM is ready).
+- `css/` — one stylesheet per UI component, loaded in cascade order:
+  `base` → `titlebar` → `activitybar` → `sidebar` → `editor` → `forms` →
+  `terminal` → `statusbar` → `toasts` → `overlays` → `panels` → `context`.
+- `js/app/` — all logic, one file per feature (see table below).
+- `extensions/` — sample `.json` extensions and a demo project.
+
+### JS module map (load order matters!)
+
+| File | Responsibility |
+| --- | --- |
+| `01-core.js` | DOM helpers, toast, localStorage wrapper, Monaco loader |
+| `02-languages.js` | Language detection, file icons, media types |
+| `03-state.js` | Default settings + global app state |
+| `04-filesystem.js` | File System Access API (open real folders, disk sync) |
+| `05-terminal.js` | Terminal: session, remote bridge, commands, UI |
+| `06-files.js` | Create/open/save/rename/delete, recents, welcome |
+| `07-tabs.js` | Editor tabs + tab context menu |
+| `08-explorer.js` | Explorer tree rendering & paging |
+| `09-editor.js` | Monaco lifecycle, breadcrumbs, previews, zen mode |
+| `10-theming.js` | Themes, CSS variables, extension UI overrides |
+| `11-statusbar.js` | Status bar rendering |
+| `12-activitybar.js` | Activity bar + sidebar views |
+| `13-search.js` | Project-wide search |
+| `14-extensions.js` | Extension runtime, `ban` API, commands, keybinds |
+| `15-import.js` | Drag & drop import of files/folders |
+| `16-settings.js` | Settings panel |
+| `17-menus.js` | Menu bar |
+| `18-palette.js` | Command palette / quick open |
+| `19-dialogs.js` | Prompt / confirm / alert modals |
+| `20-ui.js` | Central `ui` DOM helper object |
+| `21-io.js` | ZIP export/import with progress |
+| `22-workspace.js` | Auto-save & restore workspace |
+| `23-contextmenu.js` | File-tree context menu |
+| `24-shortcuts.js` | Global keyboard shortcuts |
+| `25-main.js` | `boot()` + global exports — **must stay last** |
+
+> ⚠️ If you add a module, name it with the next free number and add its
+> `<script>` tag to `index.html` in the right slot. Files execute in this
+> order; `25-main.js` triggers startup, so nothing may load after it.
+
+There is no build step; open `index.html` in a browser.
+
+---
+
 ## 📁 File layout
 
 ```
 ban-code-editor/
-├── index.html            ← the entire editor (open this)
+├── index.html            ← markup + module includes (open this)
+├── css/                  ← one stylesheet per UI component
+│   ├── base.css … context.css
+├── js/app/               ← one JS module per feature (01-core → 25-main)
 ├── extensions/           ← sample .json extensions & demo project
 │   ├── ui-studio.json
 │   ├── productivity-pack.json
