@@ -553,28 +553,34 @@ function runCommand(raw) {
 }
 function toggleTerminal(force) {
   const next = typeof force === "boolean" ? force : !state.terminalVisible;
-  state.terminalVisible = next;
   const term = $("#terminal");
   const resize = $("#term-resize");
-  if (state.terminalVisible) {
+  if (!term || !resize) return;
+
+  state.terminalVisible = next;
+
+  if (next) {
+    // Start from the collapsed state, then animate to the remembered height.
+    term.style.height = "0px";
     term.classList.add("open");
-    term.style.display = "flex";
-    term.style.height = _termHeight + "px";
     resize.classList.add("vis");
     renderTerm();
-    requestAnimationFrame(focusTerminalInput);
+
+    requestAnimationFrame(() => {
+      if (!state.terminalVisible) return;
+      term.style.height = (_termHeight || 210) + "px";
+      requestAnimationFrame(focusTerminalInput);
+    });
   } else {
-    _termHeight = parseInt(term.style.height) || _termHeight || 210;
+    // Preserve the user's panel size before smoothly collapsing it.
+    const currentHeight = term.getBoundingClientRect().height;
+    if (currentHeight > 0) _termHeight = Math.max(120, Math.round(currentHeight));
     term.style.height = "0px";
+    term.classList.remove("open");
     resize.classList.remove("vis");
-    setTimeout(() => {
-      if (!state.terminalVisible) {
-        term.classList.remove("open");
-        term.style.display = "none";
-      }
-    }, 220);
   }
 }
+
 function bindTerminalControls() {
   const closeBtn = $("#t-close");
   const maxBtn = $("#t-max");
