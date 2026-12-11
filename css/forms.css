@@ -1,0 +1,65 @@
+/* === css/forms.css — Shared buttons and inputs === */
+
+/* Buttons/inputs */
+.btn {
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: #1e2630;
+  color: var(--fg);
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #2f3945;
+  min-height: 40px;
+}
+.btn:hover {
+  background: #252e3a;
+  border-color: #3a4756;
+}
+.btn.primary {
+  background: linear-gradient(180deg, #2d8fff, #1f7ae5);
+  color: #fff;
+  border-color: #3a8ff0;
+  box-shadow: 0 6px 18px rgba(31, 122, 229, 0.2);
+}
+.btn.primary:hover {
+  background: linear-gradient(180deg, #3a98ff, #2884ef);
+}
+.btn.danger {
+  background: #3a232c;
+  color: #f0b3bf;
+  border-color: #5a3342;
+}
+.btn.danger:hover {
+  background: #472a35;
+}
+.btn.sm {
+  padding: 7px 10px;
+  font-size: 12px;
+  border-radius: 8px;
+  min-height: 32px;
+}
+.btn.block {
+  width: 100%;
+  justify-content: center;
+  margin-top: 6px;
+}
+input[type="text"],
+input[type="number"],
+select,
+textarea {
+  background: var(--inputBg);
+  border: 1px solid var(--inputBorder);
+  color: var(--fg);
+  border-radius: 8px;
+}
+input[type="text"]:focus,
+input[type="number"]:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #4a86c2;
+  box-shadow: 0 0 0 3px rgba(78, 161, 255, 0.12);
+}
+

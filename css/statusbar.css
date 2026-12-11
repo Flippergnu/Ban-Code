@@ -1,0 +1,43 @@
+/* === css/statusbar.css — Status bar items === */
+
+/* Status bar */
+#statusbar {
+  height: 28px;
+  background: #18212b;
+  color: #c4d1dd;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  font-size: 11px;
+  flex-shrink: 0;
+  user-select: none;
+  border-top: 1px solid #2a3440;
+}
+#statusbar .grp {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+.sb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.sb:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+.sb-click {
+  cursor: pointer;
+}
+.sb-project {
+  color: #eef4fa;
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+

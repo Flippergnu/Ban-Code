@@ -1,0 +1,38 @@
+/* === css/toasts.css — Toast notifications === */
+
+/* Toasts */
+#toasts {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 5000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.toast {
+  background: #18202a;
+  border: 1px solid #334151;
+  border-left: 3px solid var(--accent);
+  padding: 11px 14px;
+  border-radius: 10px;
+  color: var(--fg);
+  font-size: 13px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  min-width: 220px;
+  max-width: 360px;
+  animation: tin 0.2s ease;
+}
+.toast.error {
+  border-left-color: #e06c75;
+}
+.toast.success {
+  border-left-color: #70c98a;
+}
+.toast.info {
+  border-left-color: var(--accent);
+}
+.toast.out {
+  animation: tout 0.25s ease forwards;
+}
+

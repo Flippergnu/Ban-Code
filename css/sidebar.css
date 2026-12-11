@@ -1,0 +1,101 @@
+/* === css/sidebar.css — Sidebar, explorer tree, resize handle === */
+
+/* Sidebar */
+#sidebar {
+  width: 0;
+  background: linear-gradient(180deg, #171c22, #151a20);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    width 0.2s ease,
+    opacity 0.2s ease;
+}
+#sidebar.open {
+  width: 300px;
+  opacity: 1;
+}
+.side-head {
+  padding: 16px 16px 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #9aa8b6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+.side-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 10px 14px;
+}
+.tree-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  color: #cfdae5;
+  white-space: nowrap;
+}
+.tree-item:hover {
+  background: var(--hover);
+}
+.tree-item.active {
+  background: #234a72;
+  color: #fff;
+  box-shadow: inset 0 0 0 1px rgba(124, 196, 255, 0.12);
+}
+.tree-item .name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tree-item .tbtn {
+  opacity: 0;
+  margin-left: auto;
+  display: flex;
+  gap: 2px;
+}
+.tree-item:hover .tbtn {
+  opacity: 1;
+}
+.tree-item .tbtn button {
+  background: transparent;
+  padding: 2px 5px;
+  border-radius: 5px;
+  color: var(--dim);
+}
+.tree-item .tbtn button:hover {
+  background: var(--hoverBtn);
+  color: var(--fg);
+}
+.tree-item > span:first-child,
+.tab > span:first-child {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  color: #8b98a6;
+  min-width: 28px;
+  text-align: left;
+  flex-shrink: 0;
+  font-family: var(--mono);
+}
+.child {
+  display: none;
+}
+.child.open {
+  display: block;
+}
+.tree-more {
+  padding: 6px 8px;
+}
+

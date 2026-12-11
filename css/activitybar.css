@@ -1,0 +1,72 @@
+/* === css/activitybar.css — Activity bar icons and badges === */
+
+/* Activity bar */
+#activitybar {
+  width: 56px;
+  background: linear-gradient(180deg, #10151a, #12181e);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 0;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.ab-wrap {
+  position: relative;
+}
+.act {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #7f8c99;
+  position: relative;
+  margin-bottom: 2px;
+}
+.act:hover {
+  color: var(--fg);
+  background: var(--hover);
+}
+.act.active {
+  color: #eaf4ff;
+  background: rgba(78, 161, 255, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(78, 161, 255, 0.18);
+}
+.act.active::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 10px;
+  bottom: 10px;
+  width: 3px;
+  background: var(--accent);
+  border-radius: 3px;
+}
+.act-tip {
+  position: absolute;
+  left: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%);
+  background: #18202a;
+  border: 1px solid #344150;
+  padding: 5px 9px;
+  border-radius: 7px;
+  font-size: 11px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s;
+  z-index: 600;
+  color: var(--fg);
+  box-shadow: var(--shadow);
+}
+.ab-wrap:hover .act-tip {
+  opacity: 1;
+}
+#activitybar .spacer {
+  flex: 1;
+}
+
