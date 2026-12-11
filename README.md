@@ -31,7 +31,7 @@ No build step. Just open `index.html` in a browser (internet needed on first loa
 - **Startup activation** — run commands automatically when the editor boots.
 
 ### Editor features
-- ☁️ **Auto-save workspace** to browser storage + restore on reload.
+- 📁 **Folder-first projects** — edit real files and folders directly on disk. Modern projects do not use a JSON workspace format.
 - 🧘 **Zen mode** (`Ctrl+Alt+Z`, Esc exits).
 - 🖱️ Tab middle-click close, right-click tab menu (close others / copy path…).
 - 🔍 Search results now **jump to the exact line** and highlight the match.
@@ -49,8 +49,7 @@ No build step. Just open `index.html` in a browser (internet needed on first loa
 - **HTML files** show a Code / Preview split bar: edit in Monaco or flip to a
   sandboxed **live preview** that refreshes as you type. `↗ Browser` opens the page in a real tab.
   Toggle via **View → Toggle HTML Preview**, the Command Palette, or right-click an `.html` file.
-- Media files are imported & saved as data URLs inside project JSON (SVG stays editable text),
-  they persist across reloads, and search/word-count skip them automatically.
+- Media files are handled as regular files on disk (SVG stays editable text), and search/word-count skip binary media automatically.
 
 ### Theme layering (fixed)
 - Switching from an extension theme back to a **built-in theme now applies fully**:
@@ -60,6 +59,23 @@ No build step. Just open `index.html` in a browser (internet needed on first loa
   Non-color reskinning (radius, fonts, brand, custom CSS) still applies everywhere.
 
 ---
+
+## 📦 Migrating legacy Ban Code projects
+
+Modern Ban Code projects are ordinary folders on your computer. The editor no longer
+creates or saves project-workspace JSON files.
+
+To migrate an older Ban Code `.json` project:
+1. Choose **File → Import Legacy Ban Code Project...**.
+2. Select the old Ban Code project JSON file.
+3. Confirm the conversion and choose a parent folder.
+4. Ban Code creates a normal project folder and writes the legacy files into it.
+5. The converted project opens in folder mode. Edit, create, rename, and organize files
+   normally; changes are saved to disk.
+
+The original JSON file is left untouched. This is a one-way migration tool.
+JSON extension manifests remain supported because they are extension packages,
+not project storage.
 
 ## 🧩 The extension system
 
@@ -130,7 +146,7 @@ ban.zen()                ban.format()            ban.saveWorkspace() ban.state()
 | `productivity-pack.json`   | Snippets, text transforms, timestamps, extra languages/icons, terminal helpers |
 | `console-snippets.json`    | JS/TS snippets + commands + terminal commands                                  |
 | `git-tools.json`           | Git commands + a `Ctrl+Shift+G` keybinding                                     |
-| `demo-project.json`        | Not an extension — load via **Open JSON**                                      |
+| `demo-project.json`        | Legacy migration fixture — import via **Import Legacy Ban Code Project...** |
 
 Install an extension:
 1. Open the **Extensions** panel (🧩 in the activity bar).
@@ -147,7 +163,7 @@ Uninstall: open the **Extensions** panel and click **Uninstall** on any card.
 | --------------------- | ----------------------------- |
 | `Ctrl+N`              | New project                   |
 | `Ctrl+S`              | Save file                     |
-| `Ctrl+Shift+S`        | Download workspace JSON       |
+| `Ctrl+Shift+S`        | (Reserved)                     |
 | `Ctrl+W`              | Close editor tab              |
 | `Ctrl+Shift+P`        | Command Palette               |
 | `Ctrl+P`              | Quick Open                    |
@@ -196,7 +212,7 @@ safely on its own. There is still **no build step**: `index.html` loads plain
   `base` → `titlebar` → `activitybar` → `sidebar` → `editor` → `forms` →
   `terminal` → `statusbar` → `toasts` → `overlays` → `panels` → `context`.
 - `js/app/` — all logic, one file per feature (see table below).
-- `extensions/` — sample `.json` extensions and a demo project.
+- `extensions/` — sample `.json` extensions and a legacy project fixture used to test migration.
 
 ### JS module map (load order matters!)
 
