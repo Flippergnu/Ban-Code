@@ -3,7 +3,7 @@ A VS Code Remake in HTML
 
 Website at https://202011.my.canva.site/ban-code-editor
 
-# 🚫 Ban Code v3.1 — Extension-Powered Editor
+# 🚫 Ban Code v4.0 — Reorganized
 
 A complete, self-contained code editor that runs from a **single `index.html`** file.
 App-like workspace with a file explorer, Monaco-powered editing, terminal, command palette,
@@ -13,7 +13,7 @@ No build step. Just open `index.html` in a browser (internet needed on first loa
 
 ---
 
-## ✨ What's new in v3.0
+## ✨ What's new in v4.0
 
 ### Extensions can now restyle & extend everything 🎨
 - **`ui`** — change accent color, background, sidebar, titlebar, corner radius, fonts,
