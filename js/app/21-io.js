@@ -630,6 +630,16 @@ if (_legacyProjectInput) {
   });
 }
 
+/* Install an extension from the file picker */
+const _extInput = $("#install-ext-input");
+if (_extInput)
+  _extInput.addEventListener("change", (e) => {
+    const file = e.target.files && e.target.files[0];
+    e.target.value = "";
+    if (!file) return;
+    installFromFile(file);
+  });
+
 /* Import files into the root of the current project (or a specific folder) */
 const _ifi = $("#import-files-input");
 if (_ifi)
