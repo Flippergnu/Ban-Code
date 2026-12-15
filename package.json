@@ -1,0 +1,26 @@
+{
+  "name": "ban-code",
+  "private": true,
+  "version": "5.0.2",
+  "description": "Ban Code 5.0 — Christmas Edition. An extension-powered web code editor with a React GUI, Monaco editing, real-folder projects, terminal, and JSON extensions.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@monaco-editor/react": "4.6.0",
+    "monaco-editor": "0.52.2",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "zustand": "4.5.5"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "4.3.4",
+    "vite": "5.4.11",
+    "vitest": "2.1.8",
+    "jsdom": "25.0.1"
+  }
+}
