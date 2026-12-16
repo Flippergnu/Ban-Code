@@ -143,11 +143,6 @@ bundles in `dist/`, not the repo root. The root `index.html` is a tiny redirect
 page — it never loads raw JSX, so opening the repo root directly never causes
 a white screen.
 
-**GitHub Pages (recommended):** this repo ships with
-`.github/workflows/deploy.yml`. In your repo go to
-*Settings → Pages → Source: GitHub Actions*, then every push to `main`
-builds `dist/` and deploys it automatically. No other setup needed.
-
 **Static hosting elsewhere (Netlify, Vercel, nginx, S3, …):** run
 `npm ci && npm run build` and upload the contents of `dist/`. All asset
 paths are relative, so it works at a domain root or any subdirectory.
