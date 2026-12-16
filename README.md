@@ -98,8 +98,6 @@ drop one onto the window, or use Extensions → Install from .json.
 - `productivity-pack.json`, `git-tools.json`, `ui-studio.json`,
   `console-snippets.json` — themes, commands, terminal commands, keybindings,
   snippets, menus, status bar items, sidebar views.
-- `demo-project.json` is a legacy *project* file (not an extension); open it
-  with File → Import Legacy Project in the app.
 
 ## 📁 Project layout
 
