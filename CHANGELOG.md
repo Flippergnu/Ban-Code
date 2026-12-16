@@ -102,11 +102,3 @@ untouched in `legacy/`.
   built-in themes.
 - `window.ban5` debug bridge for extension development.
 - New settings: snow, Christmas countdown, festive greeting.
-
-### 🧹 Housekeeping
-- v4 moved intact to `legacy/` (runs standalone as before).
-- Extension manifests moved to `public/extensions/` so they ship with builds.
-- 31 vitest unit tests + 22 headless-browser E2E checks, all passing.
-
-## 4.0.2 / 4.0.1
-See `legacy/README.md` for the v4 history.
